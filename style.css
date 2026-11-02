@@ -377,6 +377,31 @@ body.bright {
     pointer-events: none;
 }
 
+#quotes {
+    position: absolute;
+    top: 16%;
+    right: 7%;
+    height: 40dvh;
+    width: 30dvw;
+    font-family: cursive;
+    color: var(--text-color);
+    opacity: 5%;
+}
+
+#quotes p {
+    font-size: 110px;
+    font-weight: 800;
+    line-height: 90px;
+}
+
+#s1 {
+    margin-left: 25px;
+}
+
+#s2 {
+    margin-left: 55px;
+}
+
 @media (max-width: 600px) {
     #main {
         width: 100svw;
@@ -566,6 +591,10 @@ body.bright {
     }
 
     #stroke {
+        display: none;
+    }
+
+    #quotes {
         display: none;
     }
 }
@@ -1794,29 +1823,6 @@ body.bright {
 .bx:active {
     outline: 2px solid cadetblue;
 }
-
-/* #slct {
-    height: 5dvh;
-    width: 8dvw;
-    margin-left: 20px;
-    font-size: large;
-    font-family: cursive;
-    font-weight: 400;
-    margin-bottom: 4px;
-    background: #7c5cff;
-    color: white;
-    border: none;
-    border-radius: 25px;
-
-    padding: 10px 25px;
-}
-
-#slct:hover {
-    transform: translateY(-2px);
-
-    box-shadow:
-        0 8px 25px rgba(124, 92, 255, 0.35);
-} */
 
 .tx {
     height: 10dvh;
