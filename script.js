@@ -81,11 +81,11 @@ function openMenu() {
 
     gsap.fromTo("#menu-box",
         {
-            x: 500,
+            y: -500,
             opacity: 0
         },
         {
-            x: 0,
+            y: 0,
             opacity: 1,
             duration: 0.8
         }
@@ -97,7 +97,7 @@ function openMenu() {
 
 function closeMenu() {
     gsap.to("#menu-box", {
-        x: 500,
+        y: -500,
         opacity: 0,
         duration: 0.8,
         onComplete: () => {
