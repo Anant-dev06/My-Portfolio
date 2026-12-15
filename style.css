@@ -521,9 +521,9 @@ body.bright {
 
     #my-img {
         position: absolute;
-        top: 30%;
-        left: -15%;
-        height: 68svh;
+        top: 32%;
+        left: -2%;
+        height: 65svh;
         background-color: transparent;
         width: auto;
         opacity: 90%;
@@ -578,7 +578,7 @@ body.bright {
         left: 40%;
         bottom: 4%;
         transform: translateX(-50%);
-        font-size: 45px;
+        font-size: 40px;
         font-weight: 900;
         letter-spacing: 2px;
         white-space: wrap;
@@ -975,7 +975,7 @@ body.bright {
 
 @media (max-width:600px) {
     #skills {
-        height: 170svh;
+        height: 180svh;
         width: 100%;
         border: 1px solid transparent;
     }
@@ -997,12 +997,13 @@ body.bright {
         width: 95%;
         justify-self: center;
         margin-top: 25px;
+        gap: 5px;
     }
 
     .sb {
         position: relative;
         overflow: hidden;
-        height: 16%;
+        height: 17%;
         width: 95%;
         align-items: center;
         justify-content: center;
@@ -1058,7 +1059,7 @@ body.bright {
 
     .sb-item p {
         margin-top: 3px;
-        font-size: small;
+        font-size: medium;
         color: var(--text-color);
     }
 
