@@ -275,61 +275,27 @@ button {
 
 .visual-bottom {
     bottom: 20px;
+    background-color: #222b27;
+    padding: 3px;
 }
 
-.orbit {
+.v-img{
     position: absolute;
-    border: 1px solid #c5f36b35;
-    border-radius: 50%;
-    left: 50%;
-    top: 50%;
-    transform: translate(-50%, -50%) rotate(-25deg);
-}
-
-.orbit-one {
-    width: 330px;
-    height: 330px;
-}
-
-.orbit-two {
-    width: 420px;
-    height: 180px;
-    transform: translate(-50%, -50%) rotate(42deg);
-}
-
-.visual-core {
-    position: absolute;
-    width: 210px;
-    height: 210px;
-    border-radius: 50%;
-    border: 1px solid #c5f36b80;
-    background: radial-gradient(circle, #293a26, #111a17 72%);
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
+    top: 10%;
+    left: 8%;
+    height: 85%;
+    width: 80%;
     display: flex;
-    flex-direction: column;
     justify-content: center;
-    align-items: center;
-    box-shadow: 0 0 70px #c5f36b14;
 }
 
-.visual-core strong {
-    font-size: 58px;
-    letter-spacing: -5px;
-    line-height: 1.1;
+.v-img img{
+    height: 100%;
+    width: auto;
+    object-fit: cover;
+    object-position: center;
 }
 
-.visual-core strong span {
-    color: var(--accent);
-}
-
-.visual-core>span,
-.visual-core small {
-    color: #9cae8c;
-    font: 9px var(--mono);
-    letter-spacing: 2px;
-}
 
 .visual-note {
     position: absolute;
@@ -343,7 +309,7 @@ button {
 }
 
 .note-two {
-    right: 7%;
+    right: 5%;
     bottom: 28%;
 }
 
