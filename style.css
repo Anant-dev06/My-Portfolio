@@ -258,6 +258,11 @@ button {
     background: radial-gradient(circle at 50% 48%, #253126, #101419 70%);
 }
 
+.hero-visual:hover{
+    border: rgb(113, 119, 104) 0.01px solid;
+    transition: ease 0.8s;
+}
+
 .visual-top,
 .visual-bottom {
     position: absolute;
@@ -281,10 +286,10 @@ button {
 
 .v-img{
     position: absolute;
-    top: 10%;
-    left: 8%;
-    height: 85%;
-    width: 80%;
+    top: 4%;
+   left: 7%;
+    height: 90%;
+    width: 85%;
     display: flex;
     justify-content: center;
 }
@@ -304,7 +309,7 @@ button {
 }
 
 .note-one {
-    top: 28%;
+    top: 50%;
     left: 9%;
 }
 
@@ -340,7 +345,7 @@ button {
 
 @keyframes ticker {
     to {
-        transform: translateX(-35%);
+        transform: translateX(-55%);
     }
 }
 
