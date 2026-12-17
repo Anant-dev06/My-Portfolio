@@ -1,198 +1,193 @@
 
-const loader = document.querySelector(".loader");
-const video = document.querySelector(".loader-video");
+const menuToggle = document.getElementById("menuToggle");
+const navLinks = document.getElementById("navLinks");
+const backToTop = document.getElementById("backToTop");
+const scrollProgress = document.getElementById("scrollProgress");
 
-// Lenis smooth scroll
-let lenis;
+// MOBILE NAVIGATION
 
-if (window.innerWidth >= 700) {
+menuToggle.addEventListener("click", () => {
 
-    lenis = new Lenis({
-        duration: 1.8,
-        wheelMultiplier: 0.7,
-        smoothWheel: true,
-    });
+    const isOpen =
+        menuToggle.getAttribute("aria-expanded") === "true";
 
-    function raf(time) {
-        lenis.raf(time);
-        requestAnimationFrame(raf);
-    }
+    menuToggle.setAttribute(
+        "aria-expanded",
+        String(!isOpen)
+    );
 
-    requestAnimationFrame(raf);
+    navLinks.classList.toggle("open", !isOpen);
 
-}
+    menuToggle.setAttribute(
+        "aria-label",
+        isOpen ? "Open navigation" : "Close navigation"
+    );
 
-// Disable scrolling
-function disableScroll() {
+});
 
-    document.body.classList.add("loader-active");
 
-    if (lenis) {
-        lenis.stop();
-    }
+// CLOSE MENU AFTER CLICKING A LINK
 
-}
+navLinks.querySelectorAll("a").forEach((link) => {
 
-// Enable scrolling
-function enableScroll() {
+    link.addEventListener("click", () => {
 
-    document.body.classList.remove("loader-active");
+        navLinks.classList.remove("open");
 
-    if (lenis) {
-        lenis.start();
-    }
+        menuToggle.setAttribute("aria-expanded", "false");
 
-}
-
-// Loader logic
-if (sessionStorage.getItem("loaderShown")) {
-
-    loader.style.display = "none";
-
-    enableScroll();
-
-} else {
-
-    sessionStorage.setItem("loaderShown", "true");
-
-    // Stop scroll while video plays
-    disableScroll();
-
-    video.addEventListener("ended", () => {
-
-        loader.style.display = "none";
-
-        // Start scroll after video ends
-        enableScroll();
+        menuToggle.setAttribute(
+            "aria-label",
+            "Open navigation"
+        );
 
     });
 
+});
+
+
+// SCROLL PROGRESS AND BACK TO TOP
+
+function handleScroll() {
+
+    const scrollable =
+        document.documentElement.scrollHeight -
+        window.innerHeight;
+
+    const progress = scrollable > 0
+        ? (window.scrollY / scrollable) * 100
+        : 0;
+
+    scrollProgress.style.width = `${progress}%`;
+
+    backToTop.classList.toggle(
+        "visible",
+        window.scrollY > 500
+    );
+
 }
 
+window.addEventListener("scroll", handleScroll, {
+    passive: true
+});
+
+handleScroll();
 
 
-// For menu effect
-let menubtn = document.querySelector("#menubtn");
-let menubox = document.querySelector("#menu-box");
-let menucl = document.querySelector("#menu-cl");
-let menugo = document.querySelector(".menugo");
-function openMenu() {
-    menubox.style.display = "block";
+// BACK TO TOP BUTTON
 
-    gsap.fromTo("#menu-box",
-        {
-            y: -500,
-            opacity: 0
+backToTop.addEventListener("click", () => {
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+});
+
+
+// AUTOMATIC COPYRIGHT YEAR
+
+document.getElementById("year").textContent =
+    new Date().getFullYear();
+
+
+// SCROLL REVEAL ANIMATIONS
+
+const revealTargets = document.querySelectorAll(
+    ".section-heading, .about-grid, .stats-grid, .skill-card, .project-card, .journey-grid, .contact-content"
+);
+
+revealTargets.forEach((element) => {
+    element.classList.add("reveal");
+});
+
+
+if ("IntersectionObserver" in window) {
+
+    const revealObserver = new IntersectionObserver(
+        (entries, observer) => {
+
+            entries.forEach((entry) => {
+
+                if (entry.isIntersecting) {
+
+                    entry.target.classList.add("is-visible");
+
+                    observer.unobserve(entry.target);
+
+                }
+
+            });
+
         },
         {
-            y: 0,
-            opacity: 1,
-            duration: 0.8
+            threshold: 0.12
         }
     );
 
-    menubtn.style.display = "none";
-    menucl.style.display = "block";
+    revealTargets.forEach((element) => {
+        revealObserver.observe(element);
+    });
+
+} else {
+
+    revealTargets.forEach((element) => {
+        element.classList.add("is-visible");
+    });
+
 }
 
-function closeMenu() {
-    gsap.to("#menu-box", {
-        y: -500,
-        opacity: 0,
-        duration: 0.8,
-        onComplete: () => {
-            menubox.style.display = "none";
+
+// ACTIVE NAVIGATION LINK
+
+const sections = document.querySelectorAll("main section[id]");
+
+const sectionObserver = new IntersectionObserver(
+    (entries) => {
+
+        entries.forEach((entry) => {
+
+            if (!entry.isIntersecting) return;
+
+            const currentId = entry.target.id;
+
+            navLinks.querySelectorAll("a[href^='#']").forEach((link) => {
+
+                link.classList.toggle(
+                    "active",
+                    link.getAttribute("href") === `#${currentId}`
+                );
+
+            });
+
+        });
+
+    },
+    {
+        rootMargin: "-35% 0px -55% 0px"
+    }
+);
+
+sections.forEach((section) => {
+    sectionObserver.observe(section);
+});
+
+
+// PLACEHOLDER LIVE PROJECT LINKS
+
+document.querySelectorAll(".demo-link").forEach((link) => {
+
+    link.addEventListener("click", (event) => {
+
+        if (link.getAttribute("href") === "#") {
+
+            event.preventDefault();
+
+            alert("Add your live project URL in index.html.");
+
         }
-    });
-
-    menubtn.style.display = "block";
-    menucl.style.display = "none";
-}
-
-menubtn.addEventListener("click", openMenu);
-
-menucl.addEventListener("click", closeMenu);
-
-// Close menu when a menu item is clicked
-let menuItems = document.querySelectorAll(".menugo");
-
-menuItems.forEach((item) => {
-    item.addEventListener("click", closeMenu);
-});
-
-
-
-
-// For right hero box
-if (window.innerWidth >= 1024) {
-    let box = document.querySelector("#right-hero");
-    box.addEventListener("mouseover", () => {
-        gsap.to(box, {
-            x: 0,
-            duration: 0.8
-        })
-    });
-    box.addEventListener("mouseleave", () => {
-        gsap.to(box, {
-            x: 390,
-            duration: 0.8
-        })
-    })
-}
-
-
-
-
-// For Dark and bright toggle btn
-let darkbtn = document.querySelector("#ic-dark");
-let brightbtn = document.querySelector("#ic-bright");
-
-darkbtn.addEventListener("click", () => {
-    document.body.classList.toggle("bright");
-
-    darkbtn.style.display = "none";
-    brightbtn.style.display = "block";
-});
-
-brightbtn.addEventListener("click", () => {
-    document.body.classList.toggle("bright");
-
-    brightbtn.style.display = "none";
-    darkbtn.style.display = "block";
-});
-
-
-
-// Project card animation
-if (window.innerWidth >= 1024) {
-    let pc = document.querySelectorAll(".pr-c");
-
-    pc.forEach((card) => {
-        let detail = card.querySelector(".pr-detail");
-
-        card.addEventListener("mouseenter", () => {
-            gsap.to(detail, {
-                x: 0,
-                duration: 0.8,
-                opacity: 1
-            });
-            ovr.style.visibility = "visible";
-        });
-
-        card.addEventListener("mouseleave", () => {
-            gsap.to(detail, {
-                x: -1000,
-                duration: 0.8,
-                opacity: 0
-            });
-            ovr.style.visibility = "hidden";
-        });
 
     });
-}
 
-
-
-
-
-
+});
