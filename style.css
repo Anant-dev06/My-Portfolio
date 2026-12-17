@@ -529,7 +529,7 @@ h2 {
     place-items: center;
     border: 1px solid #c5f36b50;
     color: var(--accent);
-    font: 14px var(--mono);
+    font: 25px var(--mono);
     margin-bottom: 24px;
 }
 
