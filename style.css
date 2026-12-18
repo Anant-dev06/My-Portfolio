@@ -565,8 +565,11 @@ h2 {
 }
 
 .preview-nestora {
-    background: linear-gradient(135deg, #a78b6a, #51483d 55%, #222b27);
-    color: #f4eee4;
+    background-image: url(resources/Black\ and\ Gold\ Elegant\ Floral\ Business\ Card.png
+    );
+    background-position: center;
+    background-size: cover;
+    color: #9d9993;
 }
 
 .nestora-type {
@@ -583,21 +586,14 @@ h2 {
     font-weight: 400;
 }
 
-.preview-nestora::after {
-    content: "";
-    position: absolute;
-    width: 240px;
-    height: 300px;
-    right: 7%;
-    bottom: -80px;
-    border-radius: 50% 50% 0 0;
-    background: linear-gradient(130deg, #c7b69d, #625444);
-    transform: rotate(-18deg);
-    opacity: .65;
-}
+
 
 .preview-bmw {
-    background: radial-gradient(circle at 72% 55%, #46565a, #101a20 50%, #070b0f);
+    background-image: url(resources/fr-pr-card.png
+    );
+        background-position: center;
+        background-size: cover;
+        color: #9d9993;
 }
 
 .bmw-type {
