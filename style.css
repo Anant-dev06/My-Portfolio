@@ -565,7 +565,7 @@ h2 {
 }
 
 .preview-nestora {
-    background-image: url(resources/Black\ and\ Gold\ Elegant\ Floral\ Business\ Card.png
+    background-image: url(resources/ap-pr-card.png
     );
     background-position: center;
     background-size: cover;
@@ -623,14 +623,15 @@ h2 {
 }
 
 .preview-react {
-    background: radial-gradient(circle at 50% 50%, #27343a, #10161c 70%);
-    align-items: center;
+    background-image: url(resources/bmw-pr-img.png);
+    background-position: center;
+    background-size: cover;
 }
 
-.preview-react .preview-label,
+/* .preview-react .preview-label,
 .preview-react .preview-footer {
     align-self: stretch;
-}
+} */
 
 .react-window {
     width: min(340px, 90%);
